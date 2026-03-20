@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>С 8 Марта!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'Segoe UI', 'Arial', 'Helvetica Neue', sans-serif;
+    }
+
+    /* Фон с размытыми лилиями */
+    .flower-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe0ed 100%);
+      z-index: 0;
+    }
+
+    /* Декоративные пятна-цветы */
+    .flower-bg::before {
+      content: '';
+      position: absolute;
+      bottom: 10%;
+      right: 5%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,200,220,0.5) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .flower-bg::after {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255,180,200,0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+
+    /* Контейнер для шариков */
+    .balloons-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Шарик обычный */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 55px;
+      height: 65px;
+      background: #ffb6c1;
+      border-radius: 50%;
+      box-shadow: inset -3px -3px 10px rgba(0,0,0,0.1);
+      animation: floatUp 7s ease-in forwards;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 35px;
+      background: rgba(210, 100, 130, 0.5);
+    }
+
+    /* Шарик-сердечко */
+    .balloon.heart {
+      background: #ff9eb5;
+      width: 65px;
+      height: 65px;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(-45deg);
+    }
+
+    .balloon.heart::before {
+      content: '';
+      position: absolute;
+      top: -32px;
+      left: 0;
+      width: 65px;
+      height: 65px;
+      background: #ff9eb5;
+      border-radius: 50%;
+    }
+
+    .balloon.heart::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 32px;
+      width: 2px;
+      height: 40px;
+      background: rgba(210, 100, 130, 0.5);
+      transform: rotate(45deg);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(15deg);
+        opacity: 0;
+      }
+    }
+
+    /* Основной контент */
+    .content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      color: #d43f6b;
+      text-shadow: 2px 2px 15px rgba(255,255,255,0.9);
+      animation: fadeInDown 1s ease;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: #b34e72;
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    .surprise-btn {
+      background: linear-gradient(135deg, #ffb6c1, #ff9eb5);
+      border: none;
+      padding: 14px 40px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255,105,180,0.3);
+      margin: 20px 0;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+
+    .surprise-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255,105,180,0.5);
+    }
+
+    .surprise-btn:active {
+      transform: scale(0.98);
+    }
+
+    .hidden-message {
+      display: none;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 30px 25px;
+      border-radius: 25px;
+      max-width: 500px;
+      margin: 20px auto;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #b3416b;
+      box-shadow: 0 15px 35px rgba(255,105,180,0.2);
+      border: 1px solid rgba(255,255,255,0.6);
+      animation: popIn 0.4s ease;
+    }
+
+    .hidden-message p {
+      margin: 15px 0;
+    }
+
+    .heart-icon {
+      font-size: 2rem;
+      margin: 10px 0;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Адаптация для телефонов */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      .subtitle {
+        font-size: 1rem;
+      }
+      .surprise-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+      }
+      .hidden-message {
+        font-size: 1rem;
+        padding: 20px;
+        margin: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="flower-bg"></div>
+<div class="balloons-container" id="balloonsContainer"></div>
+
+<div class="content">
+  <h1>🌸 С 8 Марта! 🌸</h1>
+  <div class="subtitle">С праздником весны, красоты и любви</div>
+  
+  <button class="surprise-btn" onclick="showMessage()">✨ Открыть поздравление ✨</button>
+  
+  <div class="hidden-message" id="surpriseMessage">
+    <div class="heart-icon">💐🌷🌸</div>
+    <p><strong>Дорогие женщины!</strong></p>
+    <p>Пусть этот день подарит вам море улыбок,<br>
+    море цветов и океан счастья!</p>
+    <p>Оставайтесь такими же прекрасными,<br>
+    нежными и вдохновляющими.</p>
+    <p>С любовью и восхищением 🌹</p>
+    <div class="heart-icon">💖✨💐</div>
+  </div>
+</div>
+
+<script>
+  // Создание шарика
+  function createBalloon() {
+    const container = document.getElementById('balloonsContainer');
+    const balloon = document.createElement('div');
+    
+    // 70% шариков — сердечки
+    if (Math.random() < 0.7) {
+      balloon.className = 'balloon heart';
+    } else {
+      balloon.className = 'balloon';
+    }
+    
+    // Случайный размер
+    const size = 45 + Math.random() * 45;
+    balloon.style.width = size + 'px';
+    balloon.style.height = size + 'px';
+    
+    // Случайная позиция по горизонтали
+    balloon.style.left = Math.random() * 100 + '%';
+    
+    // Розовые оттенки
+    const hue = 330 + Math.random() * 20;
+    const sat = 65 + Math.random() * 25;
+    const light = 65 + Math.random() * 20;
+    const color = `hsl(${hue}, ${sat}%, ${light}%)`;
+    balloon.style.background = color;
+    
+    if (balloon.className.includes('heart')) {
+      // Для сердечек нужно переопределить цвет псевдоэлементов
+      const style = document.createElement('style');
+      style.textContent = `
+        .balloon.heart { background: ${color}; }
+        .balloon.heart::before { background: ${color}; }
+      `;
+      document.head.appendChild(style);
+    }
+    
+    // Скорость
+    const duration = 5 + Math.random() * 6;
+    balloon.style.animation = `floatUp ${duration}s ease-in forwards`;
+    
+    // Задержка
+    const delay = Math.random() * 4;
+    balloon.style.animationDelay = delay + 's';
+    
+    container.appendChild(balloon);
+    
+    // Удаляем после анимации
+    setTimeout(() => {
+      if (balloon && balloon.remove) balloon.remove();
+    }, (duration + delay) * 1000);
+  }
+
+  // Показать скрытое сообщение
+  function showMessage() {
+    const message = document.getElementById('surpriseMessage');
+    if (message.style.display === 'none' || message.style.display === '') {
+      message.style.display = 'block';
+      // Добавляем 10 шариков при открытии
+      for (let i = 0; i < 10; i++) {
+        setTimeout(createBalloon, i * 80);
+      }
+      // Прокручиваем к сообщению
+      setTimeout(() => {
+        message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+  }
+
+  // Запускаем шарики
+  for (let i = 0; i < 20; i++) {
+    setTimeout(createBalloon, i * 200);
+  }
+  
+  setInterval(createBalloon, 700);
+  
+  // Скрываем сообщение при старте
+  document.getElementById('surpriseMessage').style.display = 'none';
+</script>
+
+</body>
+</html>
